@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>AIAPIModels Code</string>
+<key>CFBundleDisplayName</key><string>AIAPIModels Code</string>
+<key>CFBundleExecutable</key><string>AIAPIModelsCode</string>
+<key>CFBundleIdentifier</key><string>com.aiapimodels.code</string>
+<key>CFBundleShortVersionString</key><string>0.2.0</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>LSMinimumSystemVersion</key><string>13.5</string>
+</dict></plist>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>AIAPIModels Code</title>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <section id="login">
+      <aside class="art">
+        <canvas></canvas>
+        <div class="word">
+          <img src="logo.svg" />AIAPIModels <span>Code</span>
+        </div>
+        <div class="slogan">
+          <div class="eyebrow">DESKTOP &nbsp; / &nbsp; 01</div>
+          <h1>从一个想法，<br />到一段好代码。</h1>
+          <p>在同一个项目里，自由切换 GPT 和 Claude。</p>
+        </div>
+        <div class="caption">
+          <i data-i="code-xml"></i> AIAPIModels Code <span>v0.2.0</span>
+        </div>
+      </aside>
+      <main class="access">
+        <form>
+          <img class="mark" src="logo.svg" />
+          <h2>登录工作区</h2>
+          <p>使用你的 AIAPIModels 官网账户</p>
+          <label>邮箱地址</label>
+          <div class="field">
+            <i data-i="mail"></i
+            ><input
+              autocomplete="username"
+              id="email"
+              type="email"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+          <label
+            >密码
+            <button type="button" data-page="recovery">
+              忘记密码？
+            </button></label
+          >
+          <div class="field">
+            <i data-i="lock-keyhole"></i
+            ><input
+              autocomplete="current-password"
+              id="password"
+              type="password"
+              placeholder="输入官网密码"
+              required
+            /><button type="button" id="reveal" aria-label="显示密码">
+              <i data-i="eye"></i>
+            </button>
+          </div>
+          <div id="error" role="alert"></div>
+          <button id="submit" class="primary">
+            登录并开始使用 <i data-i="arrow-right"></i>
+          </button>
+          <small
+            >登录后使用已有 API
+            密钥。没有可用密钥时将自动创建，模型调用按官网账户计费。</small
+          >
+          <div class="foot">
+            还没有账户？<button type="button" data-page="register">
+              前往官网注册 <i data-i="arrow-up-right"></i>
+            </button>
+          </div>
+        </form>
+        <button id="preview">
+          离线体验工作区 <i data-i="arrow-right"></i>
+        </button>
+      </main>
+    </section>
+    <section id="desk" hidden>
+      <aside class="rail">
+        <div class="word">
+          <img src="logo.svg" />AIAPIModels <span>Code</span>
+        </div>
+        <button id="new">
+          <i data-i="square-pen"></i> 新对话 <kbd>⌘ N</kbd>
+        </button>
+        <button id="folder">
+          <i data-i="folder-open"></i><span>打开项目</span>
+        </button>
+        <div class="label">本次会话</div>
+        <div id="history"></div>
+        <div class="bottom">
+          <button data-page="keys">
+            <i data-i="key-round"></i>密钥管理<i data-i="arrow-up-right"></i>
+          </button>
+          <button data-page="billing">
+            <i data-i="wallet"></i>账户余额<b id="balance"></b>
+          </button>
+          <div class="profile">
+            <div class="avatar"></div>
+            <div>
+              <strong id="name"></strong><small id="account">官网账户</small>
+            </div>
+            <button id="logout" title="退出登录">
+              <i data-i="log-out"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="chat">
+        <header>
+          <i data-i="folder"></i><span id="project">未打开项目</span
+          ><button id="closeProject" hidden title="关闭项目">
+            <i data-i="x"></i></button
+          ><span class="status"></span>
+        </header>
+        <div id="feed"><article></article></div>
+        <div class="composer">
+          <div id="welcome">
+            <img src="logo.svg" />
+            <h2>今天想做点什么？</h2>
+            <p>描述你的任务，或打开一个本地项目开始。</p>
+          </div>
+          <div class="box">
+            <textarea
+              placeholder="询问代码、描述需求，或粘贴一段报错…"
+              rows="3"
+            ></textarea>
+            <div class="controls">
+              <button id="models">
+                <span class="modelIcon">G</span
+                ><span id="model">GPT-6.2 Sol</span
+                ><i data-i="chevron-down"></i>
+              </button>
+              <button id="access">
+                <i data-i="shield-check"></i><span>只读</span>
+              </button>
+              <button id="send" aria-label="发送">
+                <i data-i="arrow-up"></i>
+              </button>
+            </div>
+            <div class="popup" hidden>
+              <small>选择模型</small
+              ><button data-model="gpt">
+                <span class="modelIcon">G</span>GPT-6.2 Sol<i
+                  data-i="check"
+                ></i></button
+              ><button data-model="claude">
+                <span class="modelIcon claude">✳</span>Claude Sonnet 5.5<i
+                  data-i="check"
+                ></i>
+              </button>
+            </div>
+          </div>
+          <div class="suggestions">
+            <button class="suggestion">
+              <i data-i="book-open"></i>了解项目</button
+            ><button class="suggestion"><i data-i="bug"></i>排查错误</button
+            ><button class="suggestion">
+              <i data-i="file-code-2"></i>编写测试
+            </button>
+          </div>
+        </div>
+        <footer>AI 可能会犯错，请核对重要改动。</footer>
+      </main>
+    </section>
+    <div id="notice" hidden></div>
+    <dialog>
+      <h3>允许修改项目文件？</h3>
+      <p>
+        开启后，模型可以直接编辑当前项目中的文件。请仅在可信项目中开启，并检查改动。终端命令仍会被禁用。
+      </p>
+      <div>
+        <button id="deny">取消</button
+        ><button class="primary" id="allow">允许编辑</button>
+      </div>
+    </dialog>
+    <script src="icons.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
