@@ -1,3 +1,4 @@
+import { browserLogin } from "./browser-login.mjs";
 import { createServer } from "node:http";
 import { request as https } from "node:https";
 import { randomBytes } from "node:crypto";
@@ -132,10 +133,32 @@ async function portal(body) {
   }
   return data;
 }
-async function login({ email, password }) {
+let browserAttempt;
+async function login({ email, password, action }) {
   if (proxy || loading) return;
   loading = true;
   try {
+    if (action === "google") {
+      browserAttempt = new AbortController();
+      const signal = AbortSignal.any([
+        browserAttempt.signal,
+        AbortSignal.timeout(300000),
+      ]);
+      const result = await browserLogin(
+        (url) => emit("browser", { url }),
+        signal,
+      );
+      signal.throwIfAborted();
+      proxy = await relay(result.secret);
+      profile = {
+        name: result.name,
+        balance: result.balance,
+        created: result.created,
+        browser: true,
+      };
+      emit("ready", profile);
+      return;
+    }
     await portal({ action: "login", email, password });
     const { user, keys } = await portal();
     if (!user || !Array.isArray(keys)) throw Error("登录已过期");
@@ -166,9 +189,14 @@ async function login({ email, password }) {
     await logout();
     emit("failure", {
       message:
-        e.message === "fetch failed" ? "连接官网失败，请检查网络。" : e.message,
+        e.name === "TimeoutError"
+          ? "登录已超时，请重试。"
+          : e.message === "fetch failed"
+            ? "连接官网失败，请检查网络。"
+            : e.message,
     });
   } finally {
+    browserAttempt = undefined;
     loading = false;
   }
 }
@@ -285,6 +313,7 @@ async function run({ text, model, project, edit, id }) {
   if (!answered)
     emit("text", { value: "未收到模型回复，请检查网络和项目权限。" });
   emit("done");
+  if (!session) return;
   const owner = proxy;
   portal()
     .then(({ user }) => {
@@ -297,7 +326,9 @@ const input = createInterface({ input: process.stdin });
 input.on("line", async (line) => {
   try {
     const data = JSON.parse(line);
-    if (data.action === "login") await login(data);
+    if (data.action === "login" || data.action === "google") await login(data);
+    if (data.action === "cancelLogin")
+      browserAttempt?.abort(Error("已取消网页登录。"));
     if (data.action === "logout") await logout();
     if (data.action === "run") await run(data);
     if (data.action === "cancel") cancel();

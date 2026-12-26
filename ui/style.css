@@ -596,3 +596,63 @@ dialog .primary {
 dialog h3 {
   margin-top: 0;
 }
+#google {
+  width: 100%;
+  border: 1px solid #cedbd5;
+  border-radius: 11px;
+  justify-content: center;
+  gap: 11px;
+  color: #26342f;
+  background: #fff;
+  height: 44px;
+  font-weight: 500;
+}
+#google:hover {
+  background: #f4f9f7;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #788781;
+  font-size: 12px;
+  margin: 16px 0;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5ebe8;
+}
+form p {
+  margin-bottom: 16px;
+}
+.access {
+  padding-bottom: 25px;
+}
+@media (max-height: 700px) {
+  form .mark {
+    display: none;
+  }
+  form h2 {
+    margin-top: 0;
+  }
+  .divider {
+    margin: 10px 0;
+  }
+  .field {
+    height: 41px;
+    margin: 6px 0 12px;
+  }
+  form small {
+    margin: 8px 0 12px;
+  }
+  #preview {
+    bottom: 6px;
+  }
+  .access {
+    overflow: auto;
+    padding: 12px 0 32px;
+  }
+}

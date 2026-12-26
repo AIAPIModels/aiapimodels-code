@@ -57,7 +57,31 @@ function node(tag, parent, text, cls) {
   parent.append(el);
   return el;
 }
+let waiting = false;
+function setWaiting(value) {
+  waiting = value;
+  $("#google span").textContent = value
+    ? "等待官网登录 · 点击取消"
+    : "使用 Google 登录";
+  $("#submit").disabled = value;
+  $("#preview").disabled = value;
+  $("#google").disabled = false;
+}
+$("#google").onclick = () => {
+  if (waiting) {
+    post("cancelLogin");
+    return;
+  }
+  demo = false;
+  $("#password").value = "";
+  $("#error").textContent = "";
+  setWaiting(true);
+  post("google");
+};
 function ready(profile) {
+  setWaiting(false);
+  $("#balance").title = profile.browser ? "登录时余额，点击查看实时余额" : "";
+
   $("#password").value = "";
   $("#submit").disabled = false;
   $("#preview").disabled = false;
@@ -192,6 +216,7 @@ function send() {
 window.receive = (data) => {
   switch (data.event) {
     case "failure":
+      setWaiting(false);
       $("#submit").disabled = false;
       $("#preview").disabled = false;
       if ($("#login").hidden) {
@@ -230,6 +255,7 @@ $("form").onsubmit = (e) => {
   e.preventDefault();
   if ($("#submit").disabled) return;
   $("#error").textContent = "";
+  $("#google").disabled = true;
   $("#submit").disabled = true;
   $("#preview").disabled = true;
   demo = false;

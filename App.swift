@@ -79,6 +79,21 @@ final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavi
     }
   }
   func send(_ message: [String: Any]) {
+    if message["event"] as? String == "browser" {
+      if let raw = message["url"] as? String, let url = URL(string: raw), url.scheme == "https",
+        url.host == "www.aiapimodels.com", url.path == "/code-login", NSWorkspace.shared.open(url)
+      {
+        return
+      }
+      try? input.fileHandleForWriting.write(
+        contentsOf: Data(#"{"action":"cancelLogin"}"#.utf8) + Data([10]))
+      return
+    }
+    if message["event"] as? String == "ready", message["browser"] as? Bool == true {
+      if window.isMiniaturized { window.deminiaturize(nil) }
+      window.makeKeyAndOrderFront(nil)
+      NSApp.activate(ignoringOtherApps: true)
+    }
     view.callAsyncJavaScript(
       "window.receive(message)", arguments: ["message": message], in: nil, in: .page,
       completionHandler: nil)
