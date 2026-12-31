@@ -10,15 +10,20 @@ def section(s,start,end,body):
 def clean(p,raw):
  if not p.endswith(('.js','.cjs','.mjs','.html','.webmanifest')):return raw
  s=raw.decode()
+ if p.endswith('/ProviderModelPicker-CWMxNtgp.js'):
+  s=once(s,'flex max-h-(--available-height) max-w-(--available-width) flex-col','aim-picker flex max-h-(--available-height) max-w-(--available-width) flex-col')
+  s=once(s,'i=`min-w-0 truncate text-sm font-normal leading-snug`','i=`aim-model-name text-sm font-normal`')
+  # Each AIAPIModels entry already sits under its family heading.
+  s=once(s,'x=e.subProvider?', 'x=e.subProvider&&!e.slug?.startsWith("aim-")?')
  if '/client/assets/' in p or p.endswith('/package-DD9qtke8.mjs'):
-  s=s.replace('`0.1.18`','`2.0.5`')
+  s=s.replace('`0.1.18`','`2.0.6`')
   s=re.sub(r'(VITE_(?:CLERK_PUBLISHABLE_KEY|CLERK_JWT_TEMPLATE|T3CODE_RELAY_URL):)`[^`]*`',r'\1``',s)
   if p.endswith('/ownerWindow-yERPV0Qm.js'):
    s=section(s,'function Zon(){','var Qon=null','function Zon(){return {clerkPublishableKey:null,clerkJwtTemplate:null,relayUrl:null}}function dK(){return {...Zon(),relayTracing:{tracesUrl:null,tracesDataset:null,tracesToken:null}}}')
  if p.endswith('/claudePreparedCompaction-Bjcz7aNr.mjs'):
   s=section(s,'m=E(`ModelManifest.refresh`)',',h=f.withPermits(1)(m())','m=E(`ModelManifest.refresh`)(function*(){yield*p;return l})')
  if p.endswith('/dist-electron/main.cjs'):
-  s=s.replace('var version = "0.1.18";','var version = "2.0.5";')
+  s=s.replace('var version = "0.1.18";','var version = "2.0.6";')
   s=re.sub(r'resolveDesktopClerkFrontendApiHostname\("pk_live_[^"]+"\)','undefined',s)
   s=once(s,'try: () => createDesktopClerkBridge(path.resolve(environment.stateDir, "clerk"), environment.isDevelopment),','try: () => ({cleanup(){}}),')
 
@@ -42,11 +47,11 @@ def clean(p,raw):
   s=once(s,'yield* electronMenu.setApplicationMenu(template);','''for(const menu of template)if(Array.isArray(menu.submenu))menu.submenu=menu.submenu.filter(item=>item.click!==checkForUpdatesClick);
   yield* electronMenu.setApplicationMenu(template.filter(menu=>menu.role!=="help"||menu.submenu?.length));''')
   s=s.replace('disabledByEnv: config.disableAutoUpdate','disabledByEnv: true')
-  s=s.replace('electronApp.setName(`'+'${environment.branding.baseName} ${environment.branding.stageLabel}`)','electronApp.setName("AIAPIModels Code 2.0 Preview 6")')
+  s=s.replace('electronApp.setName(`'+'${environment.branding.baseName} ${environment.branding.stageLabel}`)','electronApp.setName("AIAPIModels Code 2.0 Preview 7")')
  if p.endswith('/SettingsPanels-uGbboyGu.js'):
   s=section(s,'function us(){','export{va as a,','''function us(){return (0,$.jsxs)(zt,{children:[
    (0,$.jsxs)(Lt,{id:"about",title:"AIAPIModels Code",children:[
-    (0,$.jsx)(Q,{id:"app-version",title:"AIAPIModels Code 2.0.5",description:"macOS · Apple Silicon",control:(0,$.jsx)(De,{size:"sm",variant:"outline",onClick:()=>window.desktopBridge.openExternal("https://www.aiapimodels.com"),children:"访问官网 ↗"})}),
+    (0,$.jsx)(Q,{id:"app-version",title:"AIAPIModels Code 2.0.6",description:"macOS · Apple Silicon",control:(0,$.jsx)(De,{size:"sm",variant:"outline",onClick:()=>window.desktopBridge.openExternal("https://www.aiapimodels.com"),children:"访问官网 ↗"})}),
     (0,$.jsx)(Q,{id:"github",title:"GitHub",description:"AIAPIModels/aiapimodels-code",control:(0,$.jsx)(De,{size:"sm",variant:"outline",onClick:()=>window.desktopBridge.openExternal("https://github.com/AIAPIModels/aiapimodels-code"),children:"查看源码 ↗"})}),
     (0,$.jsx)(Q,{id:"open-source-licenses",title:"开源许可",description:"第三方组件的版权与许可声明",control:(0,$.jsx)(De,{render:(0,$.jsx)(en,{to:"/settings/open-source-licenses"}),size:"sm",variant:"outline",children:"查看许可"})})
    ]})]})}''')

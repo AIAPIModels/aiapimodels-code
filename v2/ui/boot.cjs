@@ -15,7 +15,7 @@ env.PATH = [
   path.join(process.resourcesPath, "engine/bin"),
   env.PATH,
 ].join(":");
-app.setName("AIAPIModels Code 2.0 Preview 6");
+app.setName("AIAPIModels Code 2.0 Preview 7");
 if (
   env.AIM_WORKSPACE === "1" &&
   env.AIM_SESSION_TOKEN &&

@@ -1,0 +1,39 @@
+/* Keep room for the composer, popup padding and the options column. */
+.aim-picker {
+  width: min(820px, calc(100vw - 32px), var(--available-width, 100vw));
+}
+.aim-picker > div:first-child {
+  height: min(510px, 68dvh);
+}
+.aim-picker [data-model-picker-content] {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+.aim-picker [data-model-picker-effort] {
+  width: clamp(228px, 35%, 290px);
+}
+.aim-model-name,
+.aim-picker [data-model-picker-effort] .truncate {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-overflow: clip;
+}
+.aim-model-name {
+  min-width: 0;
+  line-height: 1.4;
+}
+@media (width < 640px) {
+  .aim-picker > div:first-child {
+    height: min(620px, 76dvh);
+  }
+  .aim-picker [data-model-picker-effort] {
+    width: 100%;
+    height: min(170px, 26dvh);
+  }
+}
+/* Floating UI measures the positioner before the popup finishes mounting. */
+[class~="w-(--positioner-width)"]:has(.aim-picker) {
+  width: min(822px, calc(100vw - 30px), var(--available-width, 100vw));
+}

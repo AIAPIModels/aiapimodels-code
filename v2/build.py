@@ -29,7 +29,7 @@ if not dest.exists():
    if isinstance(v,str):data[k]=v.replace(old,name).replace('T3 Code',name).replace('com.t3tools.t3code','com.aiapimodels.code.preview205')
   if bundle==dest:
    for key in ['CFBundleURLTypes','CFBundleDocumentTypes','ElectronTeamID']:data.pop(key,None)
-   data.update(CFBundleShortVersionString='2.0.5',CFBundleVersion='20006',NSHumanReadableCopyright='AIAPIModels Code · Independent preview. Third-party notices in Resources.')
+   data.update(CFBundleShortVersionString='2.0.6',CFBundleVersion='20007',NSHumanReadableCopyright='AIAPIModels Code · Independent preview. Third-party notices in Resources.')
   plist.write_bytes(plistlib.dumps(data))
 prefix='apps/desktop/dist-electron/'
 folder=header
@@ -41,10 +41,12 @@ def change(p,v):
  x=read(v)
  if p=='package.json':
   data=json.loads(x)
-  data.update(name='aiapimodels-code-preview',productName=name+" Preview 6",version='2.0.5',buildVersion='2.0.5',homepage='https://www.aiapimodels.com',author='AIAPIModels',description='Independent AIAPIModels desktop client')
+  data.update(name='aiapimodels-code-preview',productName=name+" Preview 7",version='2.0.6',buildVersion='2.0.6',homepage='https://www.aiapimodels.com',author='AIAPIModels',description='Independent AIAPIModels desktop client')
   data.pop('t3codeWebAuthn',None)
   return json.dumps(data).encode()
  if not p.startswith('apps/') or '/node_modules/' in p:return x
+ if p.endswith('/ownerWindow-CWf0a_dJ.css'):
+  return x+b'\n'+Path('brand/model-picker.css').read_bytes()
  if p.endswith('favicon.ico'):
   png=(icons/'icon_32x32.png').read_bytes()
   return struct.pack('<HHHBBBBHHII',0,1,1,32,32,0,0,1,32,len(png),22)+png
@@ -69,7 +71,7 @@ def change(p,v):
    x=b'import{i as aimImport}from"./rolldown-runtime-9C0vUP4u.js";import{Uq as aimRuntime}from"./ownerWindow-yERPV0Qm.js";const Q=aimImport(aimRuntime(),1);'+Path('account/widget.js').read_bytes()+b'export{AimAccountRow as T3ConnectSidebarSignIn};export function T3ConnectSidebarAvatar(){return null}'
   if p==prefix+'preload.cjs':
    x+=b'\n'+Path('account/preload.txt').read_bytes()
-  x=x.replace(b'electronApp.setName(`${environment.branding.baseName} ${environment.branding.stageLabel}`)',b'electronApp.setName("AIAPIModels Code 2.0 Preview 6")')
+  x=x.replace(b'electronApp.setName(`${environment.branding.baseName} ${environment.branding.stageLabel}`)',b'electronApp.setName("AIAPIModels Code 2.0 Preview 7")')
   if p==prefix+'preload.cjs':
    x=re.sub(rb'connectConfig: \{\s*"clerkPublishableKey": [^}]+\}',b'connectConfig: null',x)
    assert b'pk_live_' not in x

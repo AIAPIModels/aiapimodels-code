@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 build.py
-out="$PWD/AIAPIModels-Code-2.0.5-preview-arm64.dmg"
+out="$PWD/AIAPIModels-Code-2.0.6-preview-arm64.dmg"
 stage=$(mktemp -d "$PWD/build/stage.XXXXXX")
 ditto 'build/AIAPIModels Code 2.0.app' "$stage/AIAPIModels Code 2.0.app"
 ln -s /Applications "$stage/Applications"

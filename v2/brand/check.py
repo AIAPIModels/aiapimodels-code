@@ -11,9 +11,14 @@ def read(path):
 desktop='apps/desktop/dist-electron/'
 web='apps/server/dist/client/assets/'
 assert not (app/'app-update.yml').exists()
-assert json.loads(read('package.json'))['version']=='2.0.5'
+assert json.loads(read('package.json'))['version']=='2.0.6'
 assert 'T3' not in read(desktop+'login.html')
 if '--final' in sys.argv:assert 'capturePage' not in read(desktop+'boot.cjs')
+picker=read(web+'ProviderModelPicker-CWMxNtgp.js')
+css=read(web+'ownerWindow-CWf0a_dJ.css')
+assert 'aim-picker flex' in picker and 'aim-model-name' in picker
+assert ':has(.aim-picker)' in css and '.aim-model-name' in css
+subprocess.run(['node','--input-type=module','--check'],input=picker,text=True,check=True)
 s=read(desktop+'main.cjs')
 for key in ['desktop.updates.startPollers','desktop.updates.runUpdaterCheck','desktop.updates.checkForUpdates','electronUpdater.checkForUpdates(manualInstall)','updates.check("startup-recovery")','pingdotgg/t3code/releases','T3 Connect','T3 Code']:
  assert key not in s,key

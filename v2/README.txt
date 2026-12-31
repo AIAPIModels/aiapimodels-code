@@ -1,4 +1,4 @@
-AIAPIModels Code 2.0.5 · macOS Apple Silicon · Preview
+AIAPIModels Code 2.0.6 · macOS Apple Silicon · Preview
 https://github.com/AIAPIModels/aiapimodels-code
 
 将应用拖到 Applications。此预览版使用本地临时签名，未经 Apple 公证。请先核对发布页 SHA-256。
