@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'"
+  />
+  <title>AIAPIModels Code 2.0</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8faf8;
+      color: #102920;
+      display: flex;
+      font:
+        14px -apple-system,
+        "PingFang SC",
+        sans-serif;
+      -webkit-user-select: none;
+    }
+    aside,
+    main {
+      height: 100vh;
+      position: relative;
+    }
+    aside {
+      width: 43%;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 52% 46%, #0a4c40, transparent 60%),
+        radial-gradient(circle, #9effdb2b 0.65px, transparent 1px) 0 0 / 22px
+          22px,
+        #03251f;
+      color: #fff;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 45px;
+      -webkit-app-region: drag;
+      z-index: 4;
+    }
+    aside canvas {
+      pointer-events: none;
+      mask-image: linear-gradient(black 76%, transparent 89%);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+    aside img {
+      position: absolute;
+      top: 181px;
+      left: 128px;
+      width: 128px;
+      filter: drop-shadow(0 10px 25px #00382d);
+    }
+    aside footer {
+      position: absolute;
+      bottom: 43px;
+      left: 36px;
+    }
+    aside b {
+      font-size: 25px;
+      letter-spacing: -1px;
+    }
+    aside small {
+      margin-left: 9px;
+      background: #11473c;
+      border: 1px solid #286255;
+      border-radius: 7px;
+      padding: 4px 8px;
+      color: #a5f5d5;
+      font: 12px Menlo;
+      vertical-align: 4px;
+    }
+    main {
+      flex: 1;
+      padding: 0 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+      margin: 0 0 11px;
+    }
+    p {
+      color: #5b716a;
+      line-height: 1.7;
+      margin: 0 0 29px;
+    }
+    button {
+      border: 1px solid #d5e0da;
+      border-radius: 11px;
+      background: white;
+      font:
+        600 15px -apple-system,
+        "PingFang SC";
+      height: 49px;
+      width: 100%;
+      color: #123c30;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    button:hover {
+      background: #eef5f2;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    #login {
+      background: #006e54;
+      border-color: #006e54;
+      color: white;
+    }
+    #login:hover {
+      background: #005942;
+    }
+    #login span {
+      margin-left: 8px;
+    }
+    #hint {
+      font-size: 12px;
+      color: #607970;
+      line-height: 1.7;
+      height: 35px;
+      margin-top: 6px;
+    }
+    main footer {
+      font-size: 11px;
+      position: absolute;
+      bottom: 20px;
+      color: #73867e;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+    #github { display:inline; width:auto; height:auto; border:0; padding:0; background:none; color:#00785f; font:inherit; cursor:pointer }
+    #github:hover { text-decoration:underline }
+  </style>
+  <header></header>
+  <aside>
+    <canvas id="orbits" aria-hidden="true"></canvas>
+    <script src="orbits.js"></script>
+    <img src="logo.svg" />
+    <footer><b>AIAPIModels Code</b><small>2.0</small></footer>
+  </aside>
+  <main>
+    <h1>打开你的编程工作区</h1>
+    <p>
+      通过 AIAPIModels 官网登录，使用账户额度。<br />支持 Google 和邮箱登录。
+    </p>
+    <div>
+      <button id="login">登录 AIAPIModels <span>→</span></button
+      ><button id="demo">先看看工作区</button>
+    </div>
+    <div id="hint">登录后自动同步编程模型，统一使用 AIAPIModels 余额。</div>
+    <footer>AIAPIModels Code · 2.0.5 · 独立预览版 · <button id="github" title="https://github.com/AIAPIModels/aiapimodels-code">GitHub ↗</button></footer>
+  </main>
+  <script src="login.js"></script>
+</html>

@@ -4,3 +4,10 @@ build/
 *.zip
 .env*
 node_modules/
+
+__pycache__/
+*.pyc
+*.pem
+*.key
+*.p12
+*.log

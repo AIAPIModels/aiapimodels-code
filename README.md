@@ -1,46 +1,28 @@
-# AIAPIModels Code
+# AIAPIModels Code 2.0
 
-A macOS coding assistant powered by OpenCode and the AIAPIModels gateway. The desktop app bundles its runtime and coding engine. End users do not need Node.js, npm, a terminal or a manually configured API key.
+[下载 macOS Apple Silicon 预览版](https://github.com/AIAPIModels/aiapimodels-code/releases/tag/v2.0.5) · [官网](https://www.aiapimodels.com) · [旧版 0.3 文档](README-legacy.md)
 
-**Preview 0.3.0** · Apple Silicon · macOS 13.5+ · Simplified Chinese UI
+**独立的非官方衍生项目。** An unofficial derivative of [T3 Code](https://github.com/pingdotgg/t3code/tree/v0.1.18). Not affiliated with, endorsed by or maintained by T3 Tools, Inc.
 
-![AIAPIModels Code workspace](docs/workspace.png)
+通过系统浏览器登录 AIAPIModels，自动同步账户可用的编程模型，按系列分组。调用使用平台余额。可先选择「先看看工作区」查看预览列表。使用编程助手前请确认项目可信，仔细检查文件改动和命令执行授权。
 
-## 使用
+## 安装与验证
 
-1. 启动 AIAPIModels Code。选择「离线体验工作区」可查看示例对话，无需账户，不读取项目文件。
-2. 点击「使用 Google 登录」在默认浏览器打开官网，选择 Google 账号或确认已登录的官网账户。成功后应用自动回到前台。也可使用 [AIAPIModels](https://www.aiapimodels.com/console) 官网邮箱和密码登录。客户端优先复用名为 AIAPIModels Code 的可用密钥，其次使用其他可复制的有效密钥。没有可用密钥时自动创建一把。
-3. 输入问题或打开可信项目。选择 GPT 或 Claude，按 Enter 发送，Shift + Enter 换行。实际请求按官网账户费率扣费。
-4. 默认只读。切换到可编辑模式后，模型可以修改项目文件。请先保存工作，并在使用后检查改动。终端命令默认禁用。
-5. 退出登录会断开本次连接，不退出浏览器中的官网账户。网页登录时余额显示登录时的快照，点击余额可查看官网实时数据。重新启动应用需要重新登录。密钥可在[官网控制台](https://www.aiapimodels.com/console#keys)撤销。
+在 Releases 下载 DMG 和 SHA256SUMS，在下载目录执行 `shasum -a 256 -c SHA256SUMS`，核验通过后打开 DMG，拖入 Applications。预览版使用临时签名，未经 Apple 公证，macOS 可能阻止启动。
 
-[登录页](docs/login.png) · [切换模型](docs/models.png) · [离线体验](docs/demo.png)
+## 从源码构建
 
-## Privacy and permissions
-
-Google sign-in runs on the official website in your default browser. A temporary listener on 127.0.0.1 accepts a one-time code bound to a verifier kept by this app. The authorization code expires after 90 seconds. The browser session stays in the browser. Email sign-in sends credentials over HTTPS to the official site and keeps its session in the helper process. Both methods keep the API key in the helper process. The embedded engine gets a temporary loopback credential. Authentication details are not required in project configuration.
-
-Prompts and relevant project content can be sent to the gateway and model providers. Only open trusted projects. Tool permissions are application controls, not an OS sandbox. Keep secrets outside your workspace. OpenCode can store conversation data, logs and caches under `~/Library/Application Support/AIAPIModels Code`. The sidebar displays the current project session only. Signing out does not delete local engine data or revoke the website key.
-
-## Build from source
-
-Use an Apple Silicon Mac with Xcode command-line tools. Download the [Node.js 24.22.3 darwin-arm64 distribution](https://nodejs.org/dist/v24.22.3/) and [opencode-darwin-arm64 1.19.6](https://registry.npmjs.org/opencode-darwin-arm64/-/opencode-darwin-arm64-1.19.6.tgz). Verify against the Node distribution checksums and npm registry integrity metadata before extracting the archives into separate directories.
+2.0 的定制源码和打包脚本在 [v2](v2)，根目录的 Swift 客户端属于旧版。构建使用固定哈希的上游 macOS 发行包，在打包时修改 Electron 资源，再加入 OpenCode 1.19.6。仓库未复制完整上游源码。使用 Apple Silicon Mac、命令行开发工具、Python 3.10+ 和 Node.js 24，在全新检出目录运行
 
 ```sh
-export NODE_DIR="/path/to/node-v24.22.3-darwin-arm64"
-export OPENCODE_BIN="/path/to/package/bin/opencode"
-./build.sh
-"build/AIAPIModels Code.app/Contents/MacOS/node" --test test/*.test.mjs
-open "build/AIAPIModels Code.app"
-./package.sh
+cd v2
+bash dependencies.sh
+bash package.sh
+python3 brand/check.py --final
+python3 audit.py 'build/AIAPIModels Code 2.0.app' ui account brand models
+node --test account/test.cjs models/test.mjs
 ```
 
-The tests exercise the bundled engine against simulated portal and streaming model responses. They require local loopback access and no production credentials. The build uses an ad hoc signature for local development. Public distribution requires separate Developer ID signing and notarization.
+构建无需平台密钥，测试使用模拟网关。登录时浏览器返回一次性授权码，客户端在本机兑换凭据，编程引擎通过回环代理调用平台。请勿提交账户数据、日志或本地环境文件。
 
-## Source and licenses
-
-- `App.swift` manages the AppKit window, WebKit view, project picker and helper process.
-- `ui/` contains the local interface and offline demonstration.
-- `bridge.mjs` handles login, key selection, the loopback proxy and engine events.
-- Application source is released under the [MIT License](LICENSE). The AIAPIModels brand identifies this project. Please use your own branding for independent distributions.
-- This independent client uses [OpenCode](https://github.com/anomalyco/opencode) under its [MIT license](OpenCode-LICENSE.txt). It is not affiliated with the OpenCode team. [Lucide license](Lucide-LICENSE.txt) covers the interface icons. The build includes Node's license from its distribution.
+本项目采用 [MIT](LICENSE) 许可。另见 [上游许可](v2/LICENSE)、[商标说明](v2/TRADEMARK.md) 和 [OpenCode 许可](OpenCode-LICENSE.txt)。

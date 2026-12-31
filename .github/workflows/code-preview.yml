@@ -1,0 +1,49 @@
+name: Code 2.0.5 macOS preview
+on:
+  push:
+    tags: ['v2.0.5']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: v2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bash dependencies.sh
+      - run: bash package.sh
+      - run: python3 brand/check.py --final
+      - run: python3 audit.py 'build/AIAPIModels Code 2.0.app' ui account brand models
+      - run: node --test account/test.cjs models/test.mjs
+      - run: shasum -a 256 *.dmg > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-preview
+          path: |
+            v2/*.dmg
+            v2/SHA256SUMS
+            v2/README.txt
+          if-no-files-found: error
+          retention-days: 2
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-preview
+      - run: |
+          sha256sum --check SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --repo "$GITHUB_REPOSITORY" --title 'AIAPIModels Code 2.0.5 · Apple Silicon Preview' --notes-file README.txt *.dmg SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}

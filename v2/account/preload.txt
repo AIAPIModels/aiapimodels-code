@@ -1,0 +1,6 @@
+if(process.isMainFrame && location.protocol==='t3code:' && location.hostname==='app'){
+ electron.contextBridge.exposeInMainWorld('aimAccount',{
+  profile:electron.ipcRenderer.sendSync('aim:profile'),
+  menu:()=>electron.ipcRenderer.send('aim:menu')
+ });
+}
