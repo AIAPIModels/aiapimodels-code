@@ -1,6 +1,6 @@
 # AIAPIModels Code 2.0
 
-[下载 macOS Apple Silicon 预览版](https://github.com/AIAPIModels/aiapimodels-code/releases/tag/v2.0.5) · [官网](https://www.aiapimodels.com) · [旧版 0.3 文档](README-legacy.md)
+[下载 macOS Apple Silicon 预览版](https://github.com/AIAPIModels/aiapimodels-code/releases/tag/v2.0.6) · [官网](https://www.aiapimodels.com) · [旧版 0.3 文档](README-legacy.md)
 
 **独立的非官方衍生项目。** An unofficial derivative of [T3 Code](https://github.com/pingdotgg/t3code/tree/v0.1.18). Not affiliated with, endorsed by or maintained by T3 Tools, Inc.
 

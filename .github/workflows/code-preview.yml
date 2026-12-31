@@ -1,4 +1,4 @@
-name: Code 2.0.5 macOS preview
+name: Code 2.0.6 macOS preview
 on:
   push:
     branches: ['main']
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: refs/tags/v2.0.5
+          ref: refs/tags/v2.0.6
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -24,6 +24,8 @@ jobs:
       - run: bash dependencies.sh
       - run: bash package.sh
       - run: python3 brand/check.py --final
+      - name: Verify tested desktop resources
+        run: echo '51d96a4d37b45998d5c574ba26a53f754a20714ffed482ca4a09d72b965bfb6f  build/AIAPIModels Code 2.0.app/Contents/Resources/app.asar' | shasum -a 256 -c -
       - run: python3 audit.py 'build/AIAPIModels Code 2.0.app' ui account brand models
       - run: node --test account/test.cjs models/test.mjs
       - run: shasum -a 256 *.dmg > SHA256SUMS
@@ -47,6 +49,6 @@ jobs:
           name: verified-preview
       - run: |
           sha256sum --check SHA256SUMS
-          gh release create v2.0.5 --verify-tag --prerelease --repo "$GITHUB_REPOSITORY" --title 'AIAPIModels Code 2.0.5 · Apple Silicon Preview' --notes-file README.txt *.dmg SHA256SUMS
+          gh release create v2.0.6 --verify-tag --prerelease --repo "$GITHUB_REPOSITORY" --title 'AIAPIModels Code 2.0.6 · Apple Silicon Preview' --notes-file README.txt *.dmg SHA256SUMS
         env:
           GH_TOKEN: ${{ github.token }}
