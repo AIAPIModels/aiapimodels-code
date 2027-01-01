@@ -14,12 +14,12 @@ env.DO_NOT_TRACK = "1";
 env.PATH = [
   path.join(process.resourcesPath, "engine/bin"),
   env.PATH,
-].join(":");
+].join(path.delimiter);
 app.setName("AIAPIModels Code 2.0 Preview 7");
 if (
   env.AIM_WORKSPACE === "1" &&
   env.AIM_SESSION_TOKEN &&
-  env.T3CODE_HOME?.startsWith(base + "/")
+  env.T3CODE_HOME?.startsWith(base + path.sep)
 ) {
   const info = JSON.parse(env.AIM_PROFILE || "null");
   delete env.AIM_PROFILE;
@@ -72,7 +72,9 @@ if (
         resizable: false,
         maximizable: false,
         fullscreenable: false,
-        titleBarStyle: "hiddenInset",
+        titleBarStyle: process.platform === "darwin" ? "hiddenInset" : "default",
+        useContentSize: true,
+        autoHideMenuBar: true,
         backgroundColor: "#f7f9f7",
         webPreferences: {
           preload: path.join(__dirname, "aim-preload.cjs"),
@@ -197,6 +199,8 @@ if (
             CODEX_HOME: home,
           };
           for (const k of [
+            "OPENCODE_CONFIG", "OPENCODE_CONFIG_DIR", "OPENCODE_AUTH_CONTENT",
+            "ANTHROPIC_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY",
             "OPENAI_API_KEY",
             "OPENAI_BASE_URL",
             "CODEX_API_KEY",
@@ -213,7 +217,7 @@ if (
           child.once("error", () => {
             child = null;
             proxy.close();
-            app.dock.show();
+            app.dock?.show();
             win.show();
             win.webContents.send("aim:error");
           });
@@ -221,13 +225,13 @@ if (
             child = null;
             proxy.close();
             if (code || signal) {
-              app.dock.show();
+              app.dock?.show();
               win.show();
               win.webContents.send("aim:error");
             } else app.quit();
           });
           win.hide();
-          app.dock.hide();
+          app.dock?.hide();
           return "ok";
         } catch (err) {
           proxy?.close();

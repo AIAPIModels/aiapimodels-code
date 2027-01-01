@@ -5,12 +5,12 @@ name='AIAPIModels Code 2.0'
 old='T3 Code (Beta)'
 app=Path('build')/(name+'.app')
 dest=app/'Contents'
-res=dest/'Resources'
+res=resources if windows else dest/'Resources'
 icon=Path('assets/AppIcon.icns')
 icons=Path('assets')
 def run(*args):subprocess.run(args,check=True)
 def sha(x):return hashlib.sha256(x).hexdigest()
-if not dest.exists():
+if not windows and not dest.exists():
  shutil.copytree(src,dest,symlinks=True,ignore=shutil.ignore_patterns('server-compile-cache','app-update.yml','app.asar','_CodeSignature'))
  (res/'engine/bin').mkdir(parents=True)
  shutil.copy2('build/package/bin/opencode',res/'engine/bin/aim-opencode')
@@ -32,14 +32,15 @@ if not dest.exists():
    data.update(CFBundleShortVersionString='2.0.6',CFBundleVersion='20007',NSHumanReadableCopyright='AIAPIModels Code · Independent preview. Third-party notices in Resources.')
   plist.write_bytes(plistlib.dumps(data))
 prefix='apps/desktop/dist-electron/'
-folder=header
-for k in prefix.strip('/').split('/'):folder=folder['files'][k]
-header['files']['apps']['files']['desktop']['files']['prod-resources']['files'].pop('dmg',None)
-for item in map(Path, ['ui/'+s for s in ('aim-preload.cjs','boot.cjs','browser-login.mjs','catalog.cjs','login.html','login.js','logo.svg','orbits.js','preview.json','profile.cjs','relay.mjs')]):folder['files'][item.name]={'offset':'0','size':0}
+if not server:
+ folder=header
+ for k in prefix.strip('/').split('/'):folder=folder['files'][k]
+ header['files']['apps']['files']['desktop']['files']['prod-resources']['files'].pop('dmg',None)
+ for item in map(Path, ['ui/'+s for s in ('aim-preload.cjs','boot.cjs','browser-login.mjs','catalog.cjs','login.html','login.js','logo.svg','orbits.js','preview.json','profile.cjs','relay.mjs')]):folder['files'][item.name]={'offset':'0','size':0}
 def change(p,v):
  if p.startswith(prefix) and (Path('ui')/Path(p).name).is_file():return (Path('ui')/Path(p).name).read_bytes()
  x=read(v)
- if p=='package.json':
+ if p=='package.json' and not server:
   data=json.loads(x)
   data.update(name='aiapimodels-code-preview',productName=name+" Preview 7",version='2.0.6',buildVersion='2.0.6',homepage='https://www.aiapimodels.com',author='AIAPIModels',description='Independent AIAPIModels desktop client')
   data.pop('t3codeWebAuthn',None)
@@ -83,8 +84,9 @@ def change(p,v):
   x=x.replace(b'electron.app.setAsDefaultProtocolClient(options.renderer.scheme);',b'void 0;')
  return x
 # Strip dependency test fixtures, including mock tokens and connection strings.
-zod=header['files']['node_modules']['files']['zod']['files']
-zod.pop('src',None)
+if not windows or server:
+ zod=header['files']['node_modules']['files']['zod']['files']
+ zod.pop('src',None)
 payload=bytearray()
 for p,v in walk(header):
  x=change(p,v)
@@ -92,8 +94,22 @@ for p,v in walk(header):
  payload.extend(x)
 raw=json.dumps(header,separators=(',',':'),ensure_ascii=False).encode()
 pad=raw+b'\0'*(-len(raw)%4)
-with (res/'app.asar').open('wb') as out:
+f.close()
+with (res/filename).open('wb') as out:
  out.write(struct.pack('<IIII',4,len(pad)+8,len(pad)+4,len(raw)));out.write(pad);out.write(payload)
+if windows:
+ if not server:
+  exe=Path('build/win/T3 Code (Beta).exe')
+  binary=exe.read_bytes()
+  assert binary.count(expected.encode())==1
+  exe.write_bytes(binary.replace(expected.encode(),sha(raw).encode()))
+  exe.rename(exe.with_name(name+'.exe'))
+  png=(icons/'icon_32x32.png').read_bytes()
+  Path('build/icon.ico').write_bytes(struct.pack('<HHHBBBBHHII',0,1,1,32,32,0,0,1,32,len(png),22)+png)
+  for file in ['LICENSE','TRADEMARK.md']:shutil.copy2(file,res/('Upstream-'+file))
+  shutil.copy2('../OpenCode-LICENSE.txt',res/'OpenCode-LICENSE.txt')
+  (res/'app-update.yml').unlink(missing_ok=True)
+ sys.exit(0)
 plist=dest/'Info.plist'
 data=plistlib.loads(plist.read_bytes())
 data['ElectronAsarIntegrity']['Resources/app.asar']['hash']=sha(raw)

@@ -1,0 +1,43 @@
+name: Windows x64 preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows.yml', 'v2/windows.*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test account/test.cjs
+        working-directory: v2
+      - run: ./windows.ps1
+        working-directory: v2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: v2/build/AIAPIModels-*.exe
+          if-no-files-found: error
+          retention-days: 2
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+      - run: gh release create v2.0.6-win.1 --target "$GITHUB_SHA" --prerelease --title 'AIAPIModels Code 2.0.6 · Windows x64 Preview' --notes 'Windows x64 · 未签名预览版。下载安装包后双击安装。' AIAPIModels-*.exe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

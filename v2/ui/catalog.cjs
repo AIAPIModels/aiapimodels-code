@@ -120,7 +120,7 @@ function configuration(models, proxy) {
 }
 function setup(cfg, models, proxy, root, resources) {
   const config = configuration(models, proxy);
-  const opencode = join(resources, "engine/bin/opencode");
+  const opencode = join(resources, process.platform === "win32" ? "engine/bin/opencode.exe" : "engine/bin/opencode");
   const instances = (cfg.providerInstances ??= {});
   for (const key of Object.keys(instances)) instances[key].enabled = false;
   for (const driver of ["codex", "claudeAgent"])
@@ -152,6 +152,17 @@ function setup(cfg, models, proxy, root, resources) {
   if (!valid(cfg.fallbackModelSelection)) cfg.fallbackModelSelection = null;
   cfg.defaultRuntimeMode ??= "approval-required";
   return {
+    ...(process.platform === "win32" ? {
+      XDG_CONFIG_HOME: join(root, "models", "config"),
+      XDG_DATA_HOME: join(root, "models", "data"),
+      XDG_STATE_HOME: join(root, "models", "state"),
+      XDG_CACHE_HOME: join(root, "models", "cache"),
+      OPENCODE_DISABLE_PROJECT_CONFIG: "1",
+      OPENCODE_DISABLE_CLAUDE_CODE: "1",
+      OPENCODE_DISABLE_AUTOUPDATE: "1",
+      OPENCODE_DISABLE_MODELS_FETCH: "1",
+      OPENCODE_DISABLE_DEFAULT_PLUGINS: "1",
+    } : {}),
     AIM_ENGINE_HOME: join(root, "models"),
     OPENCODE_CONFIG_CONTENT: JSON.stringify(config),
   };

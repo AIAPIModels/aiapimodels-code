@@ -6,9 +6,11 @@
 
 通过系统浏览器登录 AIAPIModels，自动同步账户可用的编程模型，按系列分组。调用使用平台余额。可先选择「先看看工作区」查看预览列表。使用编程助手前请确认项目可信，仔细检查文件改动和命令执行授权。
 
-## 安装与验证
+## 安装
 
-在 Releases 下载 DMG 和 SHA256SUMS，在下载目录执行 `shasum -a 256 -c SHA256SUMS`，核验通过后打开 DMG，拖入 Applications。预览版使用临时签名，未经 Apple 公证，macOS 可能阻止启动。
+macOS 请打开下载的 DMG，将应用拖入 Applications。预览版使用临时签名，未经 Apple 公证，macOS 可能阻止启动。
+
+Windows x64 请从 Releases 下载 EXE 并双击安装。预览版未签名。Windows 打包流程见 [Windows workflow](.github/workflows/windows.yml)。
 
 ## 从源码构建
 
